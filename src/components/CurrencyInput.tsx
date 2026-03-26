@@ -9,24 +9,26 @@ interface CurrencyInputProps {
 
 export default function CurrencyInput({ value, onChange, className = '', placeholder = '0.00' }: CurrencyInputProps) {
   const [focused, setFocused] = useState(false);
+  const [rawValue, setRawValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   const displayValue = focused
-    ? value === 0 ? '' : value.toString()
+    ? rawValue
     : value === 0 ? '' : value.toFixed(2);
 
   function handleFocus() {
+    setRawValue(value === 0 ? '' : value.toString());
     setFocused(true);
   }
 
-  function handleBlur(e: React.FocusEvent<HTMLInputElement>) {
+  function handleBlur() {
     setFocused(false);
-    const parsed = parseFloat(e.target.value.replace(/[^0-9.-]/g, ''));
+    const parsed = parseFloat(rawValue.replace(/[^0-9.-]/g, ''));
     onChange(isNaN(parsed) ? 0 : Math.round(parsed * 100) / 100);
   }
 
-  function handleChange(_e: React.ChangeEvent<HTMLInputElement>) {
-    // Allow free-form entry while focused; commit on blur
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setRawValue(e.target.value);
   }
 
   return (
