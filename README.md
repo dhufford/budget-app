@@ -1,72 +1,108 @@
-# React + TypeScript + Vite
+# Budget App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal budget tracking application built with React 19, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Node.js](https://nodejs.org/) v18 or higher
+- npm (included with Node.js)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd budget-app
+   ```
 
-## Expanding the ESLint configuration
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Running the App
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Development
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Start the local development server with hot module replacement (HMR):
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173` by default.
+
+### Production Build
+
+Compile TypeScript and bundle the app for production:
+
+```bash
+npm run build
+```
+
+Output is placed in the `dist/` directory.
+
+### Preview Production Build
+
+Serve the production build locally to verify it before deploying:
+
+```bash
+npm run preview
+```
+
+## Linting
+
+Run ESLint to check for code issues:
+
+```bash
+npm run lint
+```
+
+## Tech Stack
+
+| Tool | Version | Purpose |
+|------|---------|---------|
+| React | 19 | UI framework |
+| TypeScript | ~5.9 | Type safety |
+| Vite | 8 | Build tool & dev server |
+| Tailwind CSS | 4 | Utility-first styling |
+| ESLint | 9 | Linting |
+
+## Project Structure
+
+```
+budget-app/
+├── public/          # Static assets (favicon, icons)
+├── src/
+│   ├── assets/      # Images and SVGs
+│   ├── App.tsx      # Root application component
+│   ├── App.css      # App-level styles
+│   └── main.tsx     # Entry point
+├── index.html       # HTML template
+├── vite.config.ts   # Vite configuration
+├── tsconfig.json    # TypeScript configuration
+└── eslint.config.js # ESLint configuration
+```
+
+## ESLint Configuration
+
+For production applications, enable type-aware lint rules in `eslint.config.js`:
 
 ```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
 export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
+      tseslint.configs.recommendedTypeChecked,
+      // or tseslint.configs.strictTypeChecked for stricter rules
+      tseslint.configs.stylisticTypeChecked,
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
     },
   },
 ])
