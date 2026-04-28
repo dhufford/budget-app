@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c \"import json; d=json.load\\(open\\('/Users/dalehufford/.claude/plugins/marketplaces/claude-plugins-official/.claude-plugin/marketplace.json'\\)\\); [print\\(p['name'], '-', p.get\\('description',''\\)[:80]\\) for p in d.get\\('plugins',[]\\) if 'salesforce' in p['name'].lower\\(\\) or 'salesforce' in p.get\\('description',''\\).lower\\(\\)]\")",
+      "Bash(xargs cat *)",
+      "Bash(npm list *)",
+      "Read(//private/tmp/**)",
+      "Bash(git -C ~/Claude-Projects-Work log --oneline --since=\"2026-03-27\" --all)",
+      "Bash(launchctl unload *)",
+      "Bash(launchctl load *)",
+      "Bash(curl -sk https://delinea.hub:8765/api/open-items)",
+      "Bash(curl -sk https://delinea.hub:8765/open-items)",
+      "Bash(launchctl list *)",
+      "Bash(curl -sk https://delinea.hub:8765/hub)",
+      "Read(//Users/dalehufford/Claude-Projects-Work/claude-taxes-2025/**)",
+      "Bash(git -C ~/Claude-Projects-Work/claude-taxes-2025 remote -v)",
+      "Bash(git -C ~/Claude-Projects-Work/claude-taxes-2025 status --short)",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "Bash(git -C ~/Claude-Projects-Personal/claude-taxes-2025 remote set-url origin https://github.com/dhufford-claude-personal/claude-taxes-2025.git)",
+      "Bash(git -C ~/Claude-Projects-Personal/claude-taxes-2025 remote -v)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}
